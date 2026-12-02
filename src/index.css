@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand & Architectural Navy Scale */
+  --color-navy-950: #081220;
+  --color-navy-900: #0B192C;
+  --color-navy-800: #13263E;
+  --color-navy-700: #1E3554;
+
+  /* Surface Elevation Scale */
+  --color-surface-canvas: #FAF9F6;
+  --color-surface-subtle: #F4F2EC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Brand Accents */
+  --color-accent-600: #C25010;
+  --color-accent-500: #D95D16;
+  --color-accent-200: #FDBA74;
+
+  /* Semantic Status Tokens */
+  --color-semantic-success: #15803D;
+  --color-semantic-warning: #B45309;
+  --color-semantic-danger: #B91C1C;
+  --color-semantic-info: #1D4ED8;
+
+  /* Easing Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    --tp-surface-bg: #FAF9F6;
+    --tp-surface-subtle: #F4F2EC;
+    --tp-surface-card: #FFFFFF;
+    --tp-ink-primary: #0B192C;
+    --tp-ink-muted: rgba(11, 25, 44, 0.64);
+    --tp-border-hairline: rgba(11, 25, 44, 0.12);
+    --tp-border-strong: rgba(11, 25, 44, 0.24);
+    --tp-accent: #D95D16;
+    --tp-accent-hover: #C25010;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--tp-surface-bg);
+    color: var(--tp-ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D95D16;
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp subtle scrollbars for split-view document panes */
+.tp-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(11, 25, 44, 0.18);
+  border-radius: 3px;
+}
+.tp-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 25, 44, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}

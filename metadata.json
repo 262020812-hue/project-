@@ -1,0 +1,6 @@
+{
+  "name": "TenderPilot AI",
+  "description": "AI procurement intelligence, compliance auditing, deterministic BOQ costing, and bid preparation SaaS for Bangladesh public and enterprise tendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
